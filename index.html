@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 Discord Wrapped — ryuunta</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" id="ambientBg"></div>
+
+  <main class="stage">
+    <div class="phone-frame" id="phoneFrame" role="region" aria-label="Discord 2026 Wrapped Story">
+      <!-- Story Progress Bar -->
+      <div class="progress-bar" id="progressBar"></div>
+
+      <!-- Top Overlay Controls -->
+      <header class="story-header">
+        <div class="story-brand">
+          <span class="brand-dot"></span>
+          <span id="brandLabel">2026 WRAPPED</span>
+        </div>
+        <div class="story-actions">
+          <label class="icon-btn" title="Chọn nhạc nền (.mp3)">
+            <input type="file" id="audioUpload" accept="audio/*" hidden />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </label>
+          <button class="icon-btn" id="soundBtn" type="button" title="Bật/Tắt âm thanh" aria-label="Bật/Tắt âm thanh">
+            <span id="soundIcon">🔇</span>
+          </button>
+          <button class="icon-btn" id="playPauseBtn" type="button" title="Tạm dừng / Tiếp tục" aria-label="Tạm dừng / Tiếp tục">
+            <span id="playPauseIcon">❚❚</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tap zones for quick Story navigation -->
+      <button class="tap-zone tap-left" id="tapPrev" type="button" aria-label="Slide trước"></button>
+      <button class="tap-zone tap-right" id="tapNext" type="button" aria-label="Slide tiếp theo"></button>
+
+      <!-- Slides container -->
+      <section class="slides-container" id="slidesContainer"></section>
+
+      <!-- Bottom navigation arrows (subtle) -->
+      <footer class="story-footer">
+        <button class="nav-pill" id="prevBtn" type="button">‹ Trước</button>
+        <span class="slide-counter" id="slideCounter">1 / 10</span>
+        <button class="nav-pill" id="nextBtn" type="button">Tiếp ›</button>
+      </footer>
+
+      <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
