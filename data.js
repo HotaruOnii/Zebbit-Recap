@@ -1,5 +1,5 @@
 window.WRAPPED_DATA = {
-  "generatedAt": "2026-12-29T07:38:32.026Z",
+  "generatedAt": "2026-12-29T08:57:25.769Z",
   "year": 2026,
   "guild": {
     "id": "1272185062598905948",
@@ -201,6 +201,130 @@ window.WRAPPED_DATA = {
     "label": "T10",
     "totalMessages": 1759,
     "matchedMessages": 43
+  },
+  "lopStats": {
+    "total": 22,
+    "definition": "Người dự bị tận tụy 24/7 — đứng đầu hàng chờ (Lốp trưởng / Michelin Boy) dù chưa có danh phận chính thức.",
+    "byMonth": [
+      {
+        "label": "T1",
+        "count": 0
+      },
+      {
+        "label": "T2",
+        "count": 0
+      },
+      {
+        "label": "T3",
+        "count": 0
+      },
+      {
+        "label": "T4",
+        "count": 0
+      },
+      {
+        "label": "T5",
+        "count": 6
+      },
+      {
+        "label": "T6",
+        "count": 3
+      },
+      {
+        "label": "T7",
+        "count": 0
+      },
+      {
+        "label": "T8",
+        "count": 0
+      },
+      {
+        "label": "T9",
+        "count": 8
+      },
+      {
+        "label": "T10",
+        "count": 3
+      },
+      {
+        "label": "T11",
+        "count": 2
+      },
+      {
+        "label": "T12",
+        "count": 0
+      }
+    ],
+    "quotes": [
+      {
+        "phase": "T5 • Bảo dưỡng định kỳ",
+        "date": "2026-05-18",
+        "channelName": "👮┋sảnh",
+        "content": "e(lốp) đi cho ng ta bảo dưỡng đây",
+        "jumpUrl": "https://discord.com/channels/1272185062598905948/1272185493043548240/1505987221532971201"
+      },
+      {
+        "phase": "T5 • Nhận thức vị thế",
+        "date": "2026-05-19",
+        "channelName": "👮┋sảnh",
+        "content": "lốp thì làm gì đc ý kiến",
+        "jumpUrl": "https://discord.com/channels/1272185062598905948/1272185493043548240/1506110987479023818"
+      },
+      {
+        "phase": "T6 • Tranh giải",
+        "date": "2026-06-07",
+        "channelName": "👮┋sảnh",
+        "content": "công khai thi đua danh hiệu lốp à :6907browhat:",
+        "jumpUrl": "https://discord.com/channels/1272185062598905948/1272185493043548240/1513132324999528449"
+      },
+      {
+        "phase": "T9 • Thăng chức",
+        "date": "2026-09-27",
+        "channelName": "👮┋sảnh",
+        "content": "tiêu đề có thể ngắn gọn là \"lên làm lốp trưởng\" :DKN_PepeMafia:",
+        "jumpUrl": "https://discord.com/channels/1272185062598905948/1272185493043548240/1553798588516012146"
+      },
+      {
+        "phase": "T9 • Sự thật phũ phàng",
+        "date": "2026-09-28",
+        "channelName": "👮┋sảnh",
+        "content": "chuyện ăn bò wagyu thì ko ai quan tâm, cứ nhăm nhe nghe chuyện của 1 cái lốp",
+        "jumpUrl": "https://discord.com/channels/1272185062598905948/1272185493043548240/1554061606424420466"
+      }
+    ]
+  },
+  "personality": {
+    "code": "INFP-L",
+    "title": "Michelin Boy — Lốp Trưởng Hệ Chiến",
+    "breakdown": "I: Ít ngủ vì ảnh • N: Nhớ MA • F: Fes nhiệt huyết • P: Phòng ghim quen mặt • L: Lốp trưởng danh dự",
+    "stats": [
+      {
+        "label": "Độ tận tụy (Michelin Boy)",
+        "value": 99,
+        "note": "“lốp thì làm gì đc ý kiến”"
+      },
+      {
+        "label": "Chung thủy (ROM đầy bộ nhớ)",
+        "value": 100,
+        "note": "“cái bóng MA quá lớn”"
+      },
+      {
+        "label": "Mỏ hỗn nhưng vô hại",
+        "value": 85,
+        "note": "“đã ai làm gì, nấu mấy nồi cơm rồi”"
+      },
+      {
+        "label": "Tỉ lệ tự bào chữa thành công",
+        "value": 25,
+        "note": "“bạn xinh thật ≠ ko kìm đc”"
+      },
+      {
+        "label": "Khả năng Move On",
+        "value": 12,
+        "note": "“có thể vài năm nữa ko quên”"
+      }
+    ],
+    "verdict": "Ngoài mặt lạnh lùng \"đã ai làm gì\", bên trong yếu lòng \"lăn vào vết lốp cũ\". Một người chụp ảnh tận tâm với đam mê và chung tình đến mức cả server phải ghim kỷ niệm."
   },
   "highlights": [
     {

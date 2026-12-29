@@ -11,14 +11,16 @@
     'linear-gradient(155deg, #ff512f 0%, #dd2476 62%, #240b36 100%)', // 3. Peak hour & day
     'linear-gradient(155deg, #00b4db 0%, #0083b0 55%, #0c1f2e 100%)', // 4. Top channels
     'linear-gradient(155deg, #f7971e 0%, #ff416c 60%, #2b0917 100%)', // 5. Keywords
-    'linear-gradient(155deg, #654ea3 0%, #eaafc8 115%)',              // 6. 12-month chart
-    'linear-gradient(155deg, #11998e 0%, #0b3954 65%, #0d1321 100%)', // 7. 4 seasons
-    'linear-gradient(155deg, #2b2d42 0%, #5e2ced 75%, #170f2e 100%)', // 8. Hall of fame
-    'linear-gradient(155deg, #eb3349 0%, #f45c43 60%, #1f1118 100%)', // 9. Meme gallery
-    'linear-gradient(155deg, #1db954 0%, #5865f2 52%, #ff2d75 100%)', // 10. Summary card
+    'linear-gradient(155deg, #d97706 0%, #9f1239 62%, #1a1019 100%)', // 6. Lốp Trưởng
+    'linear-gradient(155deg, #654ea3 0%, #eaafc8 115%)',              // 7. 12-month chart
+    'linear-gradient(155deg, #11998e 0%, #0b3954 65%, #0d1321 100%)', // 8. 4 seasons
+    'linear-gradient(155deg, #4338ca 0%, #be185d 68%, #160c24 100%)', // 9. Personality RPG
+    'linear-gradient(155deg, #2b2d42 0%, #5e2ced 75%, #170f2e 100%)', // 10. Hall of fame
+    'linear-gradient(155deg, #eb3349 0%, #f45c43 60%, #1f1118 100%)', // 11. Meme gallery
+    'linear-gradient(155deg, #1db954 0%, #5865f2 52%, #ff2d75 100%)', // 12. Summary card
   ];
 
-  const SLIDE_DURATIONS = [7000, 7500, 8000, 8000, 8500, 8500, 9500, 10000, 9000, 12000];
+  const SLIDE_DURATIONS = [7000, 7500, 8000, 8000, 8500, 9500, 8500, 9500, 10000, 10000, 9000, 12000];
 
   const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
   const formatDateVN = (iso) => {
@@ -112,6 +114,39 @@
               <span class="q-badge">${q.count} tin</span>
             </div>
             <p class="q-desc">${escapeHtml(q.summary)}</p>
+          </div>`
+      )
+      .join('');
+
+    const lop = data.lopStats || { total: 0, definition: '', quotes: [] };
+    const lopQuotesHtml = (lop.quotes || [])
+      .slice(0, 4)
+      .map(
+        (q) => `
+          <a class="lop-quote" href="${escapeHtml(q.jumpUrl)}" target="_blank" rel="noopener">
+            <div class="lop-phase">${escapeHtml(q.phase)} • ${formatDateVN(q.date)}</div>
+            <div class="lop-text">“${escapeHtml(q.content)}”</div>
+          </a>`
+      )
+      .join('');
+
+    const pers = data.personality || {
+      code: 'INFP-L',
+      title: 'Michelin Boy',
+      breakdown: '',
+      stats: [],
+      verdict: '',
+    };
+    const rpgStatsHtml = (pers.stats || [])
+      .map(
+        (s) => `
+          <div class="rpg-stat">
+            <div class="rpg-top">
+              <span>${escapeHtml(s.label)}</span>
+              <span class="rpg-val">${s.value}%</span>
+            </div>
+            <div class="rpg-track"><div class="rpg-fill" data-w="${s.value}"></div></div>
+            <div class="rpg-note">${escapeHtml(s.note)}</div>
           </div>`
       )
       .join('');
@@ -210,8 +245,17 @@
         <div class="kw-cloud anim delay-3">${kwHtml}</div>
       </article>`,
 
-      // Slide 6: 12-month chart
+      // Slide 6: Lốp Trưởng / Michelin Boy
       `<article class="slide" data-idx="5">
+        <span class="eyebrow anim">Hệ Tư Tưởng Michelin</span>
+        <h2 class="title-lg anim delay-1">Danh hiệu <span style="color:#ffe169">Lốp Trưởng</span></h2>
+        <div class="big-stat anim delay-2"><span data-count="${lop.total}">0</span> <span style="font-size:20px;font-weight:700;opacity:0.85;">lần nhắc “lốp”</span></div>
+        <div class="lop-def anim delay-2">${escapeHtml(lop.definition)}</div>
+        <div class="lop-list anim delay-3">${lopQuotesHtml}</div>
+      </article>`,
+
+      // Slide 7: 12-month chart
+      `<article class="slide" data-idx="6">
         <span class="eyebrow anim">Đồ thị cảm xúc 12 tháng</span>
         <h2 class="title-lg anim delay-1">Đỉnh cao là <span style="color:#ffe169">Tháng ${data.peakMatchedMonth.month}</span> (${data.peakMatchedMonth.matchedMessages} tin)</h2>
         <p class="subtitle anim delay-2">Số tin nhắn khớp từ khóa theo từng tháng trong năm ${data.year}.</p>
@@ -221,36 +265,48 @@
         </div>
       </article>`,
 
-      // Slide 7: 4 Seasons timeline
-      `<article class="slide" data-idx="6">
+      // Slide 8: 4 Seasons timeline
+      `<article class="slide" data-idx="7">
         <span class="eyebrow anim">Biên niên sử 4 mùa</span>
         <h2 class="title-lg anim delay-1">Hành trình ${data.year} qua 4 quý</h2>
         <div class="quarter-list">${quarterHtml}</div>
       </article>`,
 
-      // Slide 8: Hall of Fame Quotes
-      `<article class="slide" data-idx="7">
+      // Slide 9: Meme Personality / RPG Vibe Check
+      `<article class="slide" data-idx="8">
+        <span class="eyebrow anim">Hồ Sơ Tâm Lý ${data.year}</span>
+        <div class="archetype-badge anim delay-1">
+          <div class="archetype-code">${escapeHtml(pers.code)}</div>
+          <div class="archetype-sub">${escapeHtml(pers.title)}</div>
+          <div class="archetype-break">${escapeHtml(pers.breakdown)}</div>
+        </div>
+        <div class="rpg-list anim delay-2">${rpgStatsHtml}</div>
+        <div class="verdict-box anim delay-3">${escapeHtml(pers.verdict)}</div>
+      </article>`,
+
+      // Slide 10: Hall of Fame Quotes
+      `<article class="slide" data-idx="9">
         <span class="eyebrow anim">Hall of Fame</span>
         <h2 class="title-lg anim delay-1">Những câu nói đi vào lịch sử</h2>
         <div class="quotes-list anim delay-2">${quoteHtml}</div>
       </article>`,
 
-      // Slide 9: Meme Gallery
-      `<article class="slide" data-idx="8">
+      // Slide 11: Meme Gallery
+      `<article class="slide" data-idx="10">
         <span class="eyebrow anim">Phòng trưng bày Meme</span>
         <h2 class="title-lg anim delay-1">Ấn phẩm kỷ niệm ${data.year}</h2>
         ${memeHtml}
       </article>`,
 
-      // Slide 10: Shareable Summary Card
-      `<article class="slide" data-idx="9">
+      // Slide 12: Shareable Summary Card
+      `<article class="slide" data-idx="11">
         <span class="eyebrow anim">Hoàn tất Wrapped ${data.year}</span>
-        <h2 class="title-lg anim delay-1">Danh hiệu: <span style="color:#ffe169">Huyền Thoại Phòng Ghim</span></h2>
+        <h2 class="title-lg anim delay-1">Hệ <span style="color:#ffe169">${escapeHtml(pers.code)}</span> • Lốp Trưởng</h2>
         <div class="summary-card anim delay-2">
           <div class="summary-row"><span>Nhân vật chính</span><strong>${escapeHtml(data.user.name)}</strong></div>
           <div class="summary-row"><span>Tổng tin nhắn ${data.year}</span><strong>${fmt(t.totalMessages)}</strong></div>
           <div class="summary-row"><span>Giờ vàng check-in</span><strong>${act.peakHourVN}:00 sáng</strong></div>
-          <div class="summary-row"><span>Ngày kỷ lục</span><strong>${formatDateVN(act.topDay.date)} (${act.topDay.count})</strong></div>
+          <div class="summary-row"><span>Lốp Trưởng Count</span><strong>${lop.total} lần</strong></div>
           <div class="summary-row"><span>Từ khóa #1</span><strong>${escapeHtml(data.topKeywords[0] ? `${data.topKeywords[0].term} (${data.topKeywords[0].count})` : '—')}</strong></div>
           <div class="summary-row"><span>Tháng bùng nổ</span><strong>Tháng ${data.peakMatchedMonth.month} (${data.peakMatchedMonth.matchedMessages} tin)</strong></div>
         </div>
@@ -380,7 +436,7 @@
 
   function animateBars(slideEl) {
     requestAnimationFrame(() => {
-      slideEl.querySelectorAll('.rank-fill[data-w]').forEach((el) => {
+      slideEl.querySelectorAll('.rank-fill[data-w], .rpg-fill[data-w]').forEach((el) => {
         el.style.width = `${el.dataset.w}%`;
       });
       slideEl.querySelectorAll('.hour-bar[data-h], .month-bar[data-h]').forEach((el) => {
@@ -390,7 +446,7 @@
   }
 
   function resetBars(slideEl) {
-    slideEl.querySelectorAll('.rank-fill[data-w]').forEach((el) => {
+    slideEl.querySelectorAll('.rank-fill[data-w], .rpg-fill[data-w]').forEach((el) => {
       el.style.width = '0%';
     });
     slideEl.querySelectorAll('.hour-bar[data-h], .month-bar[data-h]').forEach((el) => {
@@ -608,13 +664,13 @@
 
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     ctx.font = '600 40px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('Danh hiệu: Huyền Thoại Phòng Ghim', 140, 470);
+    ctx.fillText(`Hệ ${data.personality ? data.personality.code : 'INFP-L'} • Lốp Trưởng Huyền Thoại`, 140, 470);
 
     const rows = [
       ['TỔNG TIN NHẮN 2026', fmt(data.totals.totalMessages)],
       ['TỔNG KÝ TỰ', fmt(data.totals.totalChars)],
       ['KHUNG GIỜ VÀNG (VN)', `${data.activity.peakHourVN}:00 (${data.activity.peakHourCount} tin)`],
-      ['NGÀY KỶ LỤC', `${formatDateVN(data.activity.topDay.date)} (${data.activity.topDay.count} tin)`],
+      ['LỐP TRƯỞNG COUNT', `${data.lopStats ? data.lopStats.total : 0} lần`],
       ['TIN KHỚP TỪ KHÓA (HS / MA)', `${data.totals.matchedMessages} tin`],
       ['THÁNG ĐỈNH CAO', `Tháng ${data.peakMatchedMonth.month} (${data.peakMatchedMonth.matchedMessages} tin)`],
       ['TỪ KHÓA #1', data.topKeywords[0] ? `${data.topKeywords[0].term} (${data.topKeywords[0].count})` : '—'],
